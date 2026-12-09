@@ -407,9 +407,10 @@ test("localized product site, theme controls, screenshots and resources under pr
         const secondTop=(await aside.boundingBox()).y;
         assert(Math.abs(firstTop-secondTop)<2,'desktop section navigation stays pinned while scrolling');
         assert(firstTop>=72&&firstTop<=120,'section navigation stays below the sticky header');
-        await sectionLinks.first().focus();
-        await page.keyboard.press('Enter');
-        assert(new URL(page.url()).hash);
+        const firstSection = sectionLinks.first();
+        const sectionUrl = new URL(await firstSection.getAttribute('href'), page.url());
+        await firstSection.press('Enter');
+        await expect(page).toHaveURL(sectionUrl.href);
         // Finish the keyboard scenario before independently testing pointer scrolling.
         await page.locator('.document-content').click({position:{x:5,y:5}});
         for(const width of [1440,390]){
