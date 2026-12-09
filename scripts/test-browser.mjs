@@ -630,8 +630,17 @@ test('rendered application workflows on an isolated current installation',{timeo
    await section.getByRole('button',{name:'First page',exact:true}).click();
    const row=table.getByRole('row').filter({hasText:'Paging person 00'});await row.getByRole('button',{name:'Record actions',exact:true}).click();
    await page.getByRole('menuitem',{name:/^Remove.*Paging person 00/}).click();
+   // The removed row is also absent while the replacement page is loading.
+   await expect(table.getByText(/^Paging person 10/)).toBeVisible();
+   await expect(table.getByRole('link')).toHaveCount(10);
    await expect(table.getByText(/^Paging person 00/)).toHaveCount(0);
-   await page.locator('button[type=submit]').click();await expect(page.getByRole('button',{name:'Edit contact',exact:true})).toBeVisible();
+   const [saveResponse]=await Promise.all([
+    page.waitForResponse(response=>response.url()===`${baseURL}/api/v1/update_record`
+     && response.request().method()==='POST' && response.request().postDataJSON()?.recordId===org.id),
+    page.getByRole('button',{name:/^Save\b/}).click(),
+   ]);
+   assert.equal(saveResponse.status(),200,'The paginated relationship draft is saved');
+   await expect(page.getByRole('button',{name:'Edit contact',exact:true})).toBeVisible();
    const saved=await api('get_record_relationship_page',{objectTypeId:contact.id,recordId:org.id,limit:100});assert.equal(saved.total,24);assert.ok(saved.entries.some(entry=>entry.record.keyword.startsWith('Paging person 24')));
    assert.ok(requests.length>=3);assert.ok(requests.every(request=>request.limit<=10));await auditPage(page,'Paged Contact relationships');
    await page.goto(`${baseURL}/settings?workspace=qa&section=workspaceObjects&object=${contact.id}`);await expect(page.locator('#settings-object')).toHaveText(/^Contacts/);
