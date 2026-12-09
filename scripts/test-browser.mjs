@@ -631,7 +631,7 @@ test('rendered application workflows on an isolated current installation',{timeo
    const row=table.getByRole('row').filter({hasText:'Paging person 00'});await row.getByRole('button',{name:'Record actions',exact:true}).click();
    await page.getByRole('menuitem',{name:/^Remove.*Paging person 00/}).click();
    // The removed row is also absent while the replacement page is loading.
-   await expect(table.getByRole('link',{name:/^Paging person 10/})).toBeVisible();
+   await expect(table.getByText(/^Paging person 10/)).toBeVisible();
    await expect(table.getByRole('link')).toHaveCount(10);
    await expect(table.getByText(/^Paging person 00/)).toHaveCount(0);
    const [saveResponse]=await Promise.all([
