@@ -252,6 +252,12 @@ test('rendered application workflows on an isolated current installation',{timeo
    await page.getByRole('button',{name:'Back to overview',exact:true}).click();await page.getByRole('button',{name:'Discard changes',exact:true}).click();
    await expect(page.getByRole('heading',{name:'Checks',exact:true})).toBeVisible();
    assert.equal((await api('get_record',{objectTypeId:object.id,recordId:editable.id})).keyword,'Saved browser sample');
+   // The list can render while the dialog is exiting and its rows are being refreshed.
+   await expect(page.locator('[data-slot="alert-dialog-overlay"]')).toHaveCount(0);
+   const sortButtons=page.getByRole('columnheader').getByRole('button');
+   await expect.poll(()=>sortButtons.evaluateAll(buttons=>
+    buttons.length>0 && buttons.every(button=>!button.disabled && getComputedStyle(button).opacity==='1'),
+   )).toBe(true);
   });
   await scenario('Settings nested dialogs preserve keyboard focus','admin',async page=>{
    await settings(page);await page.locator('[role=dialog][aria-modal=true], [role=dialog][data-slot=dialog-content]').getByRole('button',{name:'Object types',exact:true}).click();await selectChecks(page);
