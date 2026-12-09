@@ -272,7 +272,7 @@ test('rendered application workflows on an isolated current installation',{timeo
     await expect(sortByKeyword).toHaveCSS('opacity','1');
    }finally{
     releaseSortedList();
-    await page.unroute('**/api/v1/list_records',holdSortedList);
+    await page.unrouteAll({behavior:'wait'});
    }
    await expect(sortByKeyword).toBeEnabled();
   });
