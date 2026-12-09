@@ -13,17 +13,17 @@
     "db:init": "tsx src/cli.ts initialize"
   },
   "dependencies": {
-    "@better-auth/cimd": "1.7.28",
-    "@better-auth/mcp": "1.7.28",
-    "@better-auth/oauth-provider": "1.7.28",
+    "@better-auth/cimd": "1.7.29",
+    "@better-auth/mcp": "1.7.29",
+    "@better-auth/oauth-provider": "1.7.29",
     "@fastify/static": "10.1.11",
-    "@inquirer/prompts": "8.8.1",
+    "@inquirer/prompts": "8.8.2",
     "@modelcontextprotocol/server": "2.4.0",
     "@xobject/contracts": "1.7.0",
-    "better-auth": "1.7.28",
+    "better-auth": "1.7.29",
     "fastify": "5.12.8",
     "kysely": "0.29.9",
-    "libphonenumber-js": "1.13.17",
+    "libphonenumber-js": "1.13.18",
     "pg": "8.23.1",
     "uuid": "14.0.3",
     "zod": "4.6.7"
