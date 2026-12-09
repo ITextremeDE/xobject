@@ -115,18 +115,23 @@ jobs:
           path: artifact-probe/arm64.txt
           if-no-files-found: error
           retention-days: 1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - name: Download merged artifacts
+        id: initial_download
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: artifact-probe-*-${{ github.run_attempt }}
           path: downloaded-probe
           merge-multiple: true
       - name: Allow newly uploaded artifacts to become visible
         id: visibility
+        env:
+          INITIAL_DOWNLOAD_OUTCOME: ${{ steps.initial_download.outcome }}
         run: |
-          if [[ -f downloaded-probe/amd64.txt && -f downloaded-probe/arm64.txt ]]; then
+          if [[ "$INITIAL_DOWNLOAD_OUTCOME" == success && -f downloaded-probe/amd64.txt && -f downloaded-probe/arm64.txt ]]; then
             echo 'path=downloaded-probe' >> "$GITHUB_OUTPUT"
           else
-            echo 'Artifact listing is incomplete after upload. Retrying in 15 seconds.'
+            echo 'Merged artifact download failed or files are missing. Retrying in 15 seconds.'
             echo 'path=downloaded-probe-retry' >> "$GITHUB_OUTPUT"
             sleep 15
           fi
