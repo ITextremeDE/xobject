@@ -16,7 +16,7 @@
     "@better-auth/cimd": "1.7.29",
     "@better-auth/mcp": "1.7.29",
     "@better-auth/oauth-provider": "1.7.29",
-    "@fastify/static": "10.1.11",
+    "@fastify/static": "11.0.0",
     "@inquirer/prompts": "8.8.2",
     "@modelcontextprotocol/server": "2.4.0",
     "@xobject/contracts": "1.7.0",
