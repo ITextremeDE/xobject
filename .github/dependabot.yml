@@ -3,6 +3,10 @@ updates:
   # The root lockfile includes the server, web client and shared-contract workspaces.
   - package-ecosystem: npm
     directory: /
+    # Inquirer 9 excludes Node 25, which the root engine range still allows.
+    ignore:
+      - dependency-name: '@inquirer/prompts'
+        versions: ['9.x']
     schedule:
       interval: weekly
     open-pull-requests-limit: 2
